@@ -1,0 +1,10 @@
+ARROL includes modified verl and vLLM source code.
+
+verl: Copyright 2023-2024 Bytedance Ltd. and/or its affiliates.
+https://github.com/volcengine/verl
+Licensed under the Apache License, Version 2.0.
+
+vLLM: Copyright contributors to the vLLM project.
+https://github.com/vllm-project/vllm
+Licensed under the Apache License, Version 2.0; see verl_vllm/LICENSE.
+Additional third-party notices are retained with their source files.

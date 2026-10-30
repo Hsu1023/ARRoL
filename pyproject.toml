@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77,<80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arrol"
+version = "0.1.0"
+description = "Prune as You Generate: Online Rollout Pruning for Faster and Better RLVR"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["verl", "verl.*"]
+
+[tool.setuptools.package-data]
+verl = ["version/*", "trainer/config/*.yaml", "trainer/config/**/*.yaml", "workers/config/*.yaml"]
+
+[tool.setuptools.data-files]
+"share/arrol/models/qwen3" = ["models/qwen3/*.py", "models/qwen3/*.jinja"]
+"share/arrol/models/llama" = ["models/llama/*.py"]

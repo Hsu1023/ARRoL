@@ -1,0 +1,23 @@
+[build-system]
+requires = ["cmake>=3.26.1", "ninja", "packaging>=24.2", "setuptools>=77.0.3,<80", "setuptools-scm>=8", "torch==2.8.0", "wheel", "jinja2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm"
+authors = [{name = "vLLM Team"}]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+description = "ARROL online rollout pruning backend based on vLLM"
+requires-python = ">=3.10,<3.14"
+dynamic = ["version", "dependencies", "optional-dependencies"]
+
+[project.scripts]
+vllm = "vllm.entrypoints.cli.main:main"
+
+[project.entry-points."vllm.general_plugins"]
+lora_filesystem_resolver = "vllm.plugins.lora_resolvers.filesystem_resolver:register_filesystem_resolver"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vllm*"]
